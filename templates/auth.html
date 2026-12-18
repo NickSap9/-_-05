@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="split"><img class="poster" src="/static/2.webp" alt="Графика «Солнечный склон»">
+<form method="post" class="box">
+{{ token() }}
+<small>Личный кабинет</small><h1>{{ 'Регистрация' if signup else 'Вход' }}</h1>
+{% for key,title,kind,hint in [('login','Логин','text','Латинские буквы и цифры'),('password','Пароль','password','От 8 символов, буквы и цифры'),('full_name','ФИО','text','Фамилия Имя Отчество'),('phone','Телефон','tel','+7 900 000-00-00'),('email','Электронная почта','email','name@example.ru')] %}
+{% if signup or loop.index<=2 %}<label>{{title}}<input type="{{kind}}" name="{{key}}" required placeholder="{{hint}}" value="{{request.form.get(key,'') if kind!='password' else ''}}"></label>{% endif %}
+{% endfor %}
+<button>{{'Зарегистрироваться' if signup else 'Войти'}}</button>
+<a href="{{'/login' if signup else '/register'}}">{{'Уже есть аккаунт? Войти' if signup else 'Создать аккаунт'}}</a>
+</form></section>
+{% endblock %}

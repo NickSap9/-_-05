@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<section class="split"><img id="preview" class="poster" src="/static/1.webp" alt="Выбранная репродукция">
+<form method="post" class="box">{{token()}}
+<small>Печать на бумаге · 60 × 40 см</small><h1>Новый заказ</h1>
+<label>Репродукция<select name="art" id="art">
+{% for a in art %}<option value="{{a.id}}" data-img="{{a.image}}" {% if a.id|string==selected %}selected{% endif %}>{{a.title}} · {{a.price}} ₽</option>{% endfor %}
+</select></label>
+<label>Дата самовывоза<input type="date" name="pickup" min="{{tomorrow}}" required value="{{request.form.get('pickup',tomorrow)}}"></label>
+<label>Оплата при получении<select name="payment"><option>Картой</option><option>Наличными</option></select></label>
+<button>Оформить заказ</button><a href="/orders">Вернуться к заказам</a>
+</form></section>{% endblock %}

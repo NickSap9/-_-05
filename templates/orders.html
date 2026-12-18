@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<small>{{'Панель администратора' if admin else g.user.full_name}}</small>
+<div class="row"><h1>{{'Все заказы' if admin else 'Мои заказы'}}</h1>
+{% if admin %}<form class="actions"><select aria-label="Фильтр статуса" name="status"><option value="0">Все статусы</option>
+{% for s in states %}<option value="{{s.id}}" {% if status==s.id %}selected{% endif %}>{{s.title}}</option>{% endfor %}</select><button>Показать</button></form>
+{% else %}<a class="btn" href="/new">＋ Новый заказ</a>{% endif %}</div>
+{% for o in rows %}
+<article><img src="/static/{{o.image}}" alt=""><div><b>{{o.title}}</b><p>№ {{o.id}}{% if admin %} · {{o.login}}{% endif %} · {{o.price}} ₽</p></div>
+<div>Самовывоз {{o.pickup}}<p>{{o.payment}}</p></div>
+{% if admin %}<form class="actions" method="post" action="/status/{{o.id}}?page={{page}}&status={{status}}">{{ token() }}
+<select name="status" aria-label="Статус заказа {{o.id}}">{% for s in states %}<option value="{{s.id}}" {% if o.status_id==s.id %}selected{% endif %}>{{s.title}}</option>{% endfor %}</select><button>Сохранить</button></form>
+{% else %}<strong>{{o.state}}</strong>{% endif %}</article>
+{% else %}<p>Заказов пока нет.</p>{% endfor %}
+<div class="row">{% if page>1 %}<a href="?page={{page-1}}&status={{status}}">← Назад</a>{% endif %}{% if more %}<a href="?page={{page+1}}&status={{status}}">Далее →</a>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+SELECT VERSION(), DATABASE();
+['8.4.13', 'gallery']
+
+SHOW TABLES;
+artworks
+orders
+statuses
+users
+
+SHOW CREATE TABLE orders;
+CREATE TABLE `orders` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `artwork_id` int NOT NULL,
+  `status_id` int NOT NULL DEFAULT '1',
+  `pickup` date NOT NULL,
+  `payment` varchar(30) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `artwork_id` (`artwork_id`),
+  KEY `idx_client` (`user_id`,`id`),
+  KEY `idx_status` (`status_id`,`id`),
+  CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `orders_ibfk_2` FOREIGN KEY (`artwork_id`) REFERENCES `artworks` (`id`),
+  CONSTRAINT `orders_ibfk_3` FOREIGN KEY (`status_id`) REFERENCES `statuses` (`id`),
+  CONSTRAINT `orders_chk_1` CHECK ((`payment` in (_utf8mb4'Картой',_utf8mb4'Наличными')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci

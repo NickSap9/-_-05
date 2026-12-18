@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block body %}
+<section id="gallery" aria-label="Коллекция Горизонты">
+{% for a in art %}<div class="slide" {% if not loop.first %}hidden{% endif %}>
+<img src="/static/{{a.image}}" alt="{{a.title}}">
+<div class="info"><small>Горизонты · 0{{a.id}} / 04</small><h1>{{a.title}}</h1>
+<p>Авторская графика на матовой бумаге<br>60 × 40 см · {{a.price}} ₽</p>
+<a class="btn" href="/new?art={{a.id}}">Заказать принт ↗</a></div></div>{% endfor %}
+<div class="tools"><button aria-label="Назад">←</button><button aria-label="Пауза">Ⅱ</button><button aria-label="Вперёд">→</button></div></section>
+{% endblock %}
